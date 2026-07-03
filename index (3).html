@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: sans-serif; background-color: #fff0f5; overflow-y: auto; }
+        .page { width: 100vw; min-height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+        .main-wrapper { display: flex; align-items: center; gap: 80px; }
+        .right-side { display: flex; flex-direction: column; align-items: center; }
+        .dots-container { display: flex; gap: 10px; margin-bottom: 25px; }
+        .dot { width: 45px; height: 45px; border: 2px solid #555; border-radius: 8px; background: white; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 70px); gap: 10px; }
+        button { padding: 15px; font-size: 20px; border-radius: 50%; border: none; background: #ff6f61; color: white; cursor: pointer; width: 70px; height: 70px; }
+        .message-box { background: white; padding: 40px; border-radius: 20px; text-align: center; font-size: 24px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-width: 80%; position: relative; z-index: 2; }
+        .img-style { width: 200px; margin-top: 20px; border-radius: 20px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        /* البالونات فوق الكلام */
+        .balloon { position: absolute; font-size: 40px; z-index: 10; animation: float 5s linear infinite; pointer-events: none; }
+        @keyframes float { 0% { transform: translateY(100vh); } 100% { transform: translateY(-10vh); } }
+    </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+    const app = document.getElementById('app');
+    let pass = "", attempts = 0;
+    const drivePhotos = [
+        "https://lh3.googleusercontent.com/d/1Kw_gOtsZEKIYWO_JjoX9UPuYeR30z19I",
+        "https://lh3.googleusercontent.com/d/1KCEtmsPUODEes5pgVLFxawNrrXXy-2_4",
+        "https://lh3.googleusercontent.com/d/1JnWXT94bQ3HxwsXRzDAif8k03QRaf7rH",
+        "https://lh3.googleusercontent.com/d/15QVDpLNS9GHdEdivieCB2qwQV7rj0vLG",
+        "https://lh3.googleusercontent.com/d/1DGBnsf13m-E9U7qjqmZGOHkQrO8E355s",
+        "https://lh3.googleusercontent.com/d/1geETCcANZLTV5QlhaSPOAafxxd-aOoP7"
+    ];
+
+    function start() {
+        app.innerHTML = `<div class="page"><div class="main-wrapper">
+            <img src="https://lh3.googleusercontent.com/d/1wZ9JzvRqmsjb17ullCKLA5uNVfabJ7HP" style="width:300px; border-radius:20px;">
+            <div class="right-side">
+                <div class="dots-container">${'<div class="dot"></div>'.repeat(6)}</div>
+                <div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n => `<button onclick="add(${n})">${n}</button>`).join('')}
+                <div style="width:70px"></div><button onclick="add(0)">0</button></div>
+            </div>
+        </div></div>`;
+    }
+
+    function add(n) {
+        if (pass.length < 6) { pass += n; document.querySelectorAll('.dot')[pass.length - 1].style.background = "#555"; }
+        if (pass.length === 6) {
+            if (pass === "572004") { alert("ده اليوم اللي ربنا رزقنا فيه بيك ♥️"); showPage2(); }
+            else { attempts++; if(attempts == 1) alert("ي وجع عيد ميلادك 🥹🙆🏻‍♀️"); else if(attempts == 2) alert("لا ده وجعي أنا بقي 🙆🏻‍♀️😂"); else { alert("يمراري هتجلطني🤦🏻‍♀️🤦🏻‍♀️\nعيد ميلادك بالإنجلش ي حبيبي من الشمال لليمين 🙄"); attempts = 0; } pass = ""; document.querySelectorAll('.dot').forEach(d => d.style.background = "white"); }
+        }
+    }
+
+    function showPage2() {
+        app.innerHTML = `<div class="page"><div class="message-box">
+            <p>هندخل السايت دي سوا مؤقتًا لغاية ما ربنا يكرم و ندخل بيتنا سوا 🌚</p>
+            <p>نيهاهاهاهاهاعاعاعاعا😂😂</p>
+        </div></div>`;
+        setTimeout(q1, 3000);
+    }
+
+    function q1() {
+        app.innerHTML = `<div class="page"><div class="message-box" id="box1">
+            <p>تحب تحتفل بعيد ميلادك ده و أعياد ميلادك الجاية كلها معايا 🫴🏻♥️؟</p>
+            <button onclick="alert('اه ي زوجي العزيز تستاهل بوسة 😁♥️'); q2()" style="width:auto; border-radius:10px;">آه أحب 🫳🏻♥️</button>
+            <button onclick="wifeOption()" style="width:auto; border-radius:10px;">لا هشوف زوجة تانية 🙄</button>
+        </div></div>`;
+    }
+
+    function wifeOption() {
+        alert("انا مراتك الأولي و التانية و التالتة و الرابعة و بس كفاية عليك كدا 😁💃🏻");
+        document.getElementById('box1').innerHTML += `<br><img class="img-style" src="https://lh3.googleusercontent.com/d/1F8TKuMsBi0V0oUd0j69Df_WTD-lgo80b">`;
+        setTimeout(q2, 2000);
+    }
+
+    function q2() {
+        app.innerHTML = `<div class="page"><div class="message-box" id="box2">
+            <p>تحب تحتفل بعيد ميلادك ده و أعياد ميلادك الجاية كلها معايا 🫴🏻♥️؟</p>
+            <button onclick="alert('اه ي زوجي العزيز تستاهل بوسة 😁♥️'); q3()" style="width:auto; border-radius:10px;">آه أحب 🫳🏻♥️</button>
+            <button onclick="tiredOption()" style="width:auto; border-radius:10px;">لا مش عاوز مفرهد 🙄</button>
+        </div></div>`;
+    }
+
+    function tiredOption() {
+        alert("حتي لو مفرهد هتكمل معايا غصب عن عيونك ي لوز 😁💃🏻");
+        document.getElementById('box2').innerHTML += `<br><img class="img-style" src="https://lh3.googleusercontent.com/d/13hBno2zqeL1npy1wcUvRVryqZgoryQ27">`;
+        setTimeout(q3, 2000);
+    }
+
+    function q3() {
+        app.innerHTML = `<div class="page"><div class="message-box">
+            <p>تحب تحتفل بعيد ميلادك ده و أعياد ميلادك الجاية كلها معايا 🫴🏻♥️؟</p>
+            <button onclick="final()" style="width:auto; border-radius:10px;">آه أحب 🫳🏻♥️</button>
+        </div></div>`;
+    }
+
+    function final() {
+        alert("اه ي زوجي العزيز تستاهل بوسة 😁♥️");
+        app.innerHTML = `<div class="page"><div class="message-box">
+            <img src="https://lh3.googleusercontent.com/d/1ZCKJ7n4QfPc1M3kSV9nM_kY5q5hh_SFp" style="width:300px; border-radius:20px; display:block; margin: 0 auto;">
+        </div></div>`;
+        setTimeout(lastPage, 3000);
+    }
+
+    function lastPage() {
+        app.innerHTML = `<div class="page"><div class="message-box">
+            <p>زي النهاردة من 22 سنة ربنا اراد انه يكرمنا بيك</p>
+            <p style="font-weight:bold; color:#ff6f61;">و كان احلي و اجمل كرم من ربنا</p>
+        </div></div>`;
+        setTimeout(showFinalPhotos, 3000);
+    }
+
+    function showFinalPhotos() {
+        app.innerHTML = `<div class="page"><div class="photo-grid">
+            ${drivePhotos.map(p => `<div>🖇️<img src="${p}" style="width:140px; border-radius:10px;">❤️</div>`).join('')}
+        </div></div>`;
+        setTimeout(dancePage, 4000);
+    }
+
+    function dancePage() {
+        app.innerHTML = `<div class="page"><div class="message-box">
+            <img src="https://lh3.googleusercontent.com/d/1HqJpSw-t7pvo0SpS5rBt69cb2hEXtU41" class="img-style">
+            <p>تيجي نرقص أنا و انت مرة علي أغنية في حبك انت شوفت المعجزات و عرفت جيت الدنيا ليا و بقي ليا حد أعيش عشانه، طب متقبلناش بدري ليه 🌚🫴🏻؟</p>
+        </div></div>`;
+        setTimeout(finalCongratulations, 5000);
+    }
+
+    function finalCongratulations() {
+        app.innerHTML = `<div class="page"><div class="message-box">
+            <p>كل سنة و انت طيب ي حبيبي ♥️ العمر كله ليك ي رب ♥️ عقبال عيد ميلادك الجاي و احنا بنحتفل فيه في بيتنا 🫂</p>
+            <p style="font-weight:bold;">قول امين كتير 🌚♥️</p>
+        </div></div>`;
+        setInterval(() => {
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.innerHTML = ['🎈', '🎊', '♥️'][Math.floor(Math.random()*3)];
+            b.style.left = Math.random() * 95 + 'vw';
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 5000);
+        }, 400);
+    }
+
+    start();
+</script>
+</body>
+</html>
